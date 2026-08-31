@@ -27,7 +27,7 @@ const Feed = () => {
       <div className="py-8 pb-20">
             {
                 feed.map((f) => {
-                return <UserCard key={f._id} user={f} />;
+                  return <UserCard key={f._id} user={f} isfeed={true} />;
                 })
             }
       </div>

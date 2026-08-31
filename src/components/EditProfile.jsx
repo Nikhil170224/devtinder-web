@@ -18,7 +18,6 @@ const EditProfile = ({ user }) => {
   const [error, setError] = useState("");
   const [showToast, setShowToast] = useState(false);
   const dispatch = useDispatch();
-
   const saveProfile = async () => {
     setError("");
     try {
@@ -145,13 +144,13 @@ const EditProfile = ({ user }) => {
                     type="text"
                     value={skillsInput}
                     onChange={(e) => {
-                      setSkillsInput(e.target.value); // ✅ update raw string freely
+                      setSkillsInput(e.target.value); // update raw string freely
                       setSkills(
                         e.target.value
                           .split(",")
                           .map((s) => s.trim())
                           .filter(Boolean),
-                      ); // ✅ update actual skills array in background
+                      ); // update actual skills array in background
                     }}
                     placeholder="e.g. React, CSS, Node.js"
                     className="input input-bordered w-full max-w-xs"
@@ -184,6 +183,7 @@ const EditProfile = ({ user }) => {
 
         <UserCard
           user={{ firstName, lastName, photoUrl, about, age, gender, skills }}
+          isfeed={false}
         />
       </div>
 

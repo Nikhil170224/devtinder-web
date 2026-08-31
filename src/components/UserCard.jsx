@@ -3,7 +3,7 @@ import BASE_URL from "../utils/constants";
 import { removeUserFromFeed } from "../utils/feedSlice.js"
 import axios from "axios";
 
-const UserCard = ({ user }) => {
+const UserCard = ({ user, isfeed }) => {
   const { _id, firstName, lastName, age, gender, photoUrl, about } = user;
   const dispatch = useDispatch();
   const handleSendRequest = async (status, _id) => {
@@ -27,7 +27,8 @@ const UserCard = ({ user }) => {
             <h2 className="card-title">{firstName + " " + lastName}</h2>
             {age && gender && <h3>{age + "years  " + gender} </h3>}
             <p>{about}</p>
-            <div className="card-actions justify-center">
+            {
+              isfeed && (<div className="card-actions justify-center">
               <button
                 className="btn btn-primary"
                 onClick={() => handleSendRequest("ignored", _id)}
@@ -40,7 +41,9 @@ const UserCard = ({ user }) => {
               >
                 Interested
               </button>
-            </div>
+            </div>)
+            }
+            
           </div>
         </div>
       </div>
