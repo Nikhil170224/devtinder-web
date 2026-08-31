@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import UserCard from "./UserCard";
+import UserCard from "./UserCard.jsx";
 import axios from "axios";
-import BASE_URL from "../utils/constants";
+import BASE_URL from "../utils/constants.js";
 import { useDispatch } from "react-redux";
-import { addUser } from "../utils/userSlice";
+import { addUser } from "../utils/userSlice.js";
 
 const EditProfile = ({ user }) => {
   const [firstName, setFirstName] = useState(user.firstName);
@@ -26,13 +26,13 @@ const EditProfile = ({ user }) => {
         // ✅ Fix 1: POST → PATCH
         BASE_URL + "/profile/edit",
         {
-          firstName,
-          lastName,
-          photoUrl, // ✅ Fix 2: photoURL → photoUrl
+          firstName:firstName,
+          lastName: lastName,
+          photoUrl: photoUrl, // ✅ Fix 2: photoURL → photoUrl
           age: age ? Number(age) : undefined, // ✅ Fix 3: send as Number, backend validates integer
           gender: gender.toLowerCase(), // ✅ Fix 4: backend expects lowercase gender
-          about,
-          skills,
+          about: about,
+          skills: skills,
         },
         { withCredentials: true },
       );
@@ -51,7 +51,7 @@ const EditProfile = ({ user }) => {
 
   return (
     <>
-      <div className="flex justify-center my-10">
+      <div className="flex justify-center my-10 flex-wrap-reverse pb-20">
         <div className="flex justify-center mx-10">
           <div className="card bg-base-300 w-96 shadow-xl">
             <div className="card-body">
@@ -118,7 +118,7 @@ const EditProfile = ({ user }) => {
                     </div>
                     <ul
                       tabIndex={0}
-                      className="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
+                      className="dropdown-content menu bg-base-100 rounded-box z-10 w-52 p-2 shadow "
                     >
                       <li>
                         <button onClick={() => setGender("male")}>Male</button>

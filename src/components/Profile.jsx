@@ -6,7 +6,7 @@ const Profile = () => {
 
   return (
     user && (
-      <div>
+      <div >
         <EditProfile user={user} />
       </div>
     )

@@ -1,10 +1,10 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import NavBar from "./Navbar"
+import NavBar from "./NavBar.jsx"
 import Footer from "./Footer";
 import axios from "axios";
 import BASE_URL from "../utils/constants";
 import { useDispatch, useSelector } from "react-redux";
-import { addUser } from "../utils/userSlice";
+import { addUser } from "../utils/userSlice.js";
 import { useEffect } from "react";
 
 const Body = () => {

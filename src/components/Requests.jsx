@@ -1,16 +1,27 @@
 import { useDispatch, useSelector } from "react-redux";
 import BASE_URL from "../utils/constants";
-import { addRequests } from "../utils/requestsSlice";
+import { addRequests, removeRequest } from "../utils/requestsSlice.js";
 import { useEffect } from "react";
 import axios from "axios";
 
 const Requests = () => {
     const requests = useSelector((store) => store.requests);
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
+  const requestReview = async (status, id) => {
+    try {
+      const res = await axios.post(BASE_URL + "/request/review/" + status + "/" + id, {}, { withCredentials: true });
+      console.log(res.data.data);
+      dispatch(removeRequest(id));
+    }
+    catch (err) {
+      res.send(err.message)
+    }
+    
+    
+  }
     const getRequests = async () => {
         if (requests.length > 0) return;
         const res = await axios.get(BASE_URL + "/user/request/received", { withCredentials: true });
-        console.log(res.data.Connection_Request);
         dispatch(addRequests(res.data.Connection_Request));
     }
 
@@ -35,37 +46,45 @@ const Requests = () => {
                 request.FromUserId; // ✅ _id as key
 
                 return (
-                    <div
-                        key={_id} // ✅ unique key for each card
-                        className="card card-side bg-base-300 shadow-md w-2/3 items-center"
-                    >
-                        <figure className="p-4">
-                            <img
-                                src={
-                                    photoUrl ||
-                                    "https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
-                                }
-                                alt={`${firstName} ${lastName}`}
-                                className="w-24 h-24 rounded-full object-cover" // ✅ circular profile picture
-                            />
-                        </figure>
+                  <div
+                    key={_id} // ✅ unique key for each card
+                    className="card card-side bg-base-300 shadow-md w-2/3 items-center"
+                  >
+                    <figure className="p-4">
+                      <img
+                        src={
+                          photoUrl ||
+                          "https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
+                        }
+                        alt={`${firstName} ${lastName}`}
+                        className="w-24 h-24 rounded-full object-cover" // ✅ circular profile picture
+                      />
+                    </figure>
 
-                        <div className="card-body">
-                            <h2 className="card-title">
-                                {firstName} {lastName}{" "}
-                                {/* ✅ actual name instead of placeholder */}
-                            </h2>
-                            {age && gender && (
-                                <p className="text-sm text-gray-400">
-                                    {age} years •{" "}
-                                    {gender.charAt(0).toUpperCase() + gender.slice(1)}
-                                </p>
-                            )}
-                            {about && (
-                                <p className="text-sm">{about}</p> // ✅ about section
-                            )}
-                        </div>
+                    <div className="card-body">
+                      <h2 className="card-title">
+                        {firstName} {lastName}{" "}
+                        {/* ✅ actual name instead of placeholder */}
+                      </h2>
+                      {age && gender && (
+                        <p className="text-sm text-gray-400">
+                          {age} years •{" "}
+                          {gender.charAt(0).toUpperCase() + gender.slice(1)}
+                        </p>
+                      )}
+                      {about && (
+                        <p className="text-sm">{about}</p> // ✅ about section
+                      )}
                     </div>
+                    <div className="card-actions justify-center m-3.5">
+                      <button className="btn btn-primary" onClick={() => {
+                        requestReview("accepted",request._id)
+                      }}>Accept</button>
+                      <button className="btn btn-primary" onClick={() => {
+                        requestReview("rejected", request._id)
+                      }}>Reject</button>
+                    </div>
+                  </div>
                 );
             })}
         </div>

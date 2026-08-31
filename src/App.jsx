@@ -4,7 +4,7 @@ import Login from "./components/Login";
 import Body from "./components/Body";
 import Profile from "./components/Profile";
 import { Provider } from "react-redux";
-import appStore from "./utils/appStore";
+import appStore from "./utils/appStore.js";
 import Feed from "./components/Feed";
 import Connections from "./components/Connections";
 import Requests from "./components/Requests";

@@ -2,7 +2,7 @@ import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import BASE_URL from "../utils/constants";
-import { removeUser } from "../utils/userSlice";
+import { removeUser } from "../utils/userSlice.js";
 
 const NavBar = () => {
   const user = useSelector((state) => state.user);
@@ -23,7 +23,7 @@ const NavBar = () => {
     }
   }
     return (
-      <div className="navbar bg-neutral shadow-sm">
+      <div className="navbar bg-neutral shadow-sm fixed top-0 z-10">
         <div className="flex-1">
           <Link to={"/"} className="btn btn-ghost text-xl">
             💻 DevTinder

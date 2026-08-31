@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import BASE_URL from "../utils/constants";
-import { addConnection } from "../utils/connectionSlice";
+import { addConnection } from "../utils/connectionSlice.js";
 import { useEffect } from "react";
 import axios from "axios";
 
