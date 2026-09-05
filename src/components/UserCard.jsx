@@ -25,7 +25,7 @@ const UserCard = ({ user, isfeed }) => {
           </figure>
           <div className="card-body">
             <h2 className="card-title">{firstName + " " + lastName}</h2>
-            {age && gender && <h3>{age + "years  " + gender} </h3>}
+            {age && gender && <h3>{age + " years  " + gender} </h3>}
             <p>{about}</p>
             {
               isfeed && (<div className="card-actions justify-center">

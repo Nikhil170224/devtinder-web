@@ -32,7 +32,7 @@ const NavBar = () => {
         <div className="flex gap-2">
           <div>
             {user && (
-              <h3 className="mt-1">{"Welcome " + user?.firstName + " !"}</h3>
+              <h3 className="mt-1">{"Welcome Geek !"}</h3>
             )}
           </div>
           <div className="dropdown dropdown-end mx-5">
