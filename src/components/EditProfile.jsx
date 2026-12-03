@@ -22,14 +22,14 @@ const EditProfile = ({ user }) => {
     setError("");
     try {
       const res = await axios.patch(
-        // ✅ Fix 1: POST → PATCH
+        //Fix 1: POST → PATCH
         BASE_URL + "/profile/edit",
         {
           firstName:firstName,
           lastName: lastName,
-          photoUrl: photoUrl, // ✅ Fix 2: photoURL → photoUrl
-          age: age ? Number(age) : undefined, // ✅ Fix 3: send as Number, backend validates integer
-          gender: gender.toLowerCase(), // ✅ Fix 4: backend expects lowercase gender
+          photoUrl: photoUrl, //Fix 2: photoURL → photoUrl
+          age: age ? Number(age) : undefined, // Fix 3: send as Number, backend validates integer
+          gender: gender.toLowerCase(), //Fix 4: backend expects lowercase gender
           about: about,
           skills: skills,
         },
